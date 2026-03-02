@@ -1,0 +1,2 @@
+# Inari Yoru
+用于LightNovelReader群聊管理的QQ机器人

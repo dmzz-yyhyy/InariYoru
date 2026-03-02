@@ -1,0 +1,11 @@
+[package]
+name = "InariYoru"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+kovi = "0.12.7"
+inari_yoru = { version = "0.1.0", path = "plugins/inari_yoru" }
+
+[workspace]
+members = ["plugins/inari_yoru"]

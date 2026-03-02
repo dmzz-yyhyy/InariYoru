@@ -1,0 +1,8 @@
+[night_fox]
+enable_on_startup = true
+access_control = false
+list_mode = "WhiteList"
+
+[night_fox.access_list]
+friends = []
+groups = []
