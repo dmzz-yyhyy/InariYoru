@@ -13,8 +13,7 @@ fn message(qa: String) {
         let qa = qa.clone();
         async move {
             if event.group_id != 662735370 && event.group_id != 867785526 { return; }
-            if event.borrow_text().is_none() { return; }
-            let text = event.borrow_text().unwrap();
+            let Some(text) = event.borrow_text() else { return; };
             if text == "QA" {
                 let message = Message::new()
                     .add_reply(event.message_id)

@@ -23,13 +23,10 @@ async fn inari_yoru_main() {
         .open(qa_path)
         .and_then(|mut file| {
             let mut buffer = String::new();
-            let r = file.read_to_string(&mut buffer);
-            if r.is_err() {
-                return Err(r.unwrap_err());
-            }
+            file.read_to_string(&mut buffer)?;
             Ok(buffer)
         })
-        .unwrap_or(String::from("QA内容文件丢失"));
+        .unwrap_or(String::from("QA文件内容读取失败"));
     light_noble_group::main(bot.clone(), qa);
     command::command::main(bot.clone())
 }

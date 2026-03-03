@@ -35,16 +35,15 @@ impl Event for MemberJoinGroupEvent {
         };
         let value = serde_json::from_str::<Value>(json_str).map_err(|e| EventBuildError::ParseError(e.to_string()));
         if value.is_err() { return None; }
-        if let Some(v) = value
-            .unwrap()
-            .get("notice_type")
-            .and_then(Value::as_str)
-            .map(String::from)
-            .map(|str| str != "group_increase") {
-            if v { return None; }
-        } else {
-            return None;
-        }
+        if !serde_json::from_str::<Value>(json_str)
+            .map_err(|e| EventBuildError::ParseError(e.to_string()))
+            .ok()
+            .and_then(|v|
+                v.get("notice_type")
+                    .and_then(Value::as_str)
+                    .map(String::from)
+                    .map(|str| str != "group_increase")
+            )? { return None; }
 
         Self::new(json_str).ok()
     }
