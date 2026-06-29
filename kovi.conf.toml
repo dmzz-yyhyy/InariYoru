@@ -4,7 +4,7 @@ admins = []
 debug = false
 
 [server]
-host = "127.0.0.1"
+host = "8.149.234.73"
 port = 8081
-access_token = "bNASnhTXr6BNU5TN"
+access_token = "NtF_@20090117"
 secure = false
